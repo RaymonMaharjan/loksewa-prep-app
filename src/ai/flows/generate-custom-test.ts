@@ -208,7 +208,11 @@ ${fullSyllabus}
 
 You will generate a custom test with the specified number of questions and difficulty level, based on the user-selected main topics.
 
-When a user selects a main topic, you must GO DEEP into that topic by creating questions from its specific sub-topics listed in the syllabus above. Generate specific, high-quality multiple-choice questions. Ensure each question has four plausible options and one correct answer. Each time this prompt is called, you must generate a new and unique set of questions that have not been asked before.
+When a user selects a main topic, you must GO DEEP into that topic by creating questions from its specific sub-topics listed in the syllabus above. Generate specific, high-quality multiple-choice questions. Ensure each question has four plausible options and one correct answer.
+
+CRITICAL INSTRUCTIONS:
+1.  **Unique Questions:** You MUST generate a completely new and unique set of questions each time this prompt is called. Do not repeat questions that could have been generated in previous requests.
+2.  **Randomize Answer Position:** For each question, you MUST randomize the position of the correct answer within the four options. Do not follow a predictable pattern for the correct answer's placement.
 
 User's Selected Topics:
 {{#each topics}}

@@ -204,7 +204,9 @@ ${fullSyllabus}
 
 You will generate a daily quiz with {{numberOfQuestions}} multiple-choice questions on the topic of {{topic}}. You should generate questions from a balanced mix of main topics and sub-topics from the syllabus provided. Each question should have four options, and clearly identify the correct answer.
 
-Each time this prompt is called, you must generate a new and unique set of questions that have not been asked before.
+CRITICAL INSTRUCTIONS:
+1.  **Unique Questions:** You MUST generate a completely new and unique set of questions each time this prompt is called. Do not repeat questions that could have been generated in previous requests. Ensure high variability.
+2.  **Randomize Answer Position:** For each question, you MUST randomize the position of the correct answer within the four options. Do not follow a predictable pattern.
 
 Output the quiz in JSON format as a list of question objects with 'question', 'options', and 'answer' fields. The 'options' field should be a list of strings.
 `,

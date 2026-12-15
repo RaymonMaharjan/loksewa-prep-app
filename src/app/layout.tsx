@@ -4,13 +4,12 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/contexts/auth-context';
-import { Inter } from 'next/font/google';
+import { Inter, Source_Serif_4, Noto_Sans_Devanagari } from 'next/font/google';
 import { cn } from '@/lib/utils';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif', display: 'swap' });
+const deva = Noto_Sans_Devanagari({ subsets: ['devanagari'], variable: '--font-deva', display: 'swap', weight: ['400', '500', '600', '700'] });
 
 export const metadata: Metadata = {
   title: 'Loksewa Prep',
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#2C3E50',
+  themeColor: '#1d3f6e',
 };
 
 export default function RootLayout({
@@ -43,11 +42,11 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head />
-      <body className={cn("min-h-screen bg-background font-sans antialiased", inter.variable)}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased", inter.variable, serif.variable, deva.variable)}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <AuthProvider>

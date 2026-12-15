@@ -7,6 +7,7 @@ export default {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/lib/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     container: {
@@ -18,7 +19,8 @@ export default {
     },
     extend: {
        fontFamily: {
-        sans: ['var(--font-sans)', 'sans-serif'],
+        sans: ['var(--font-sans)', 'var(--font-deva)', 'sans-serif'],
+        serif: ['var(--font-serif)', 'var(--font-deva)', 'Georgia', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

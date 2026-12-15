@@ -114,7 +114,7 @@ export default function StudyPlanPage() {
                                     mode="single"
                                     selected={date}
                                     onSelect={setDate}
-                                    initialFocus
+                                    autoFocus
                                     disabled={(date) => date < new Date()}
                                 />
                             </PopoverContent>

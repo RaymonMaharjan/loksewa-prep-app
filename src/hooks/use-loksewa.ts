@@ -84,7 +84,7 @@ export function useLoksewa() {
     });
 
     return Object.entries(topicStats).map(([name, stats]) => ({
-      name: name.split(' ').slice(0, 2).join(' '), // Shorten long topic names
+      name,
       value: stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0,
     }));
   };

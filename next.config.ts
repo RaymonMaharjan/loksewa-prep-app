@@ -16,7 +16,11 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: 'standalone'
+  output: 'standalone',
+  experimental: {
+    // Smaller bundles and faster dev compiles for icon/date/chart libraries.
+    optimizePackageImports: ['lucide-react', 'date-fns', 'recharts'],
+  },
 };
 
 export default nextConfig;

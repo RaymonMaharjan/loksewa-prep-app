@@ -1,13 +1,26 @@
-
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { onAuthStateChanged, User, signOut as firebaseSignOut, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { createContext, useContext, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 
+// Authentication is disabled: every visitor is treated as a guest user.
+// To re-enable Firebase auth, restore this file from git history.
+export interface GuestUser {
+  uid: string;
+  displayName: string | null;
+  email: string | null;
+  photoURL: string | null;
+}
+
+const GUEST_USER: GuestUser = {
+  uid: 'guest',
+  displayName: 'Guest',
+  email: 'guest@local',
+  photoURL: null,
+};
+
 interface AuthContextType {
-  user: User | null;
+  user: GuestUser | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -16,40 +29,18 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false); 
-    });
-
-    return () => unsubscribe();
-  }, []);
-  
   const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    try {
-      await signInWithPopup(auth, provider);
-      router.push('/dashboard');
-    } catch (error) {
-      console.error("Error signing in with Google", error);
-    }
+    router.push('/dashboard');
   };
 
   const signOut = async () => {
-    try {
-      await firebaseSignOut(auth);
-      router.push('/');
-    } catch (error) {
-      console.error("Error signing out", error);
-    }
+    router.push('/');
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signInWithGoogle, signOut }}>
+    <AuthContext.Provider value={{ user: GUEST_USER, loading: false, signInWithGoogle, signOut }}>
       {children}
     </AuthContext.Provider>
   );
